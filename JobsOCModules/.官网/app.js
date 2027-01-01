@@ -463,14 +463,14 @@ function render() {
   $('#title').textContent = name
   $('#tech').textContent = examples[selected][0]
   $('#sample').textContent = examples[selected][1]
-  $('#source').href = 'https://github.com/JobsKits/JobsMacOSOCBaseConfigDemo/tree/main/JobsModules/' + name
+  $('#source').href = 'https://github.com/JobsKits/JobsMacOSOCBaseConfigDemo/tree/main/JobsOCModules/' + name
   $('#note').textContent = text[routes[selected] + 'Hint']
-  $('#spm').textContent = 'JobsModules/' + name
-  $('#pod').textContent = "pod '" + name + "', :path => 'JobsModules/" + name + "'"
-  $('#bazel').textContent = './bazelw build //JobsModules:' + name
-  $('#test').textContent = 'swift test --package-path JobsModules/' + name
+  $('#spm').textContent = 'JobsOCModules/' + name
+  $('#pod').textContent = "pod '" + name + "', :path => 'JobsOCModules/" + name + "'"
+  $('#bazel').textContent = './bazelw build //JobsOCModules:' + name
+  $('#test').textContent = 'swift test --package-path JobsOCModules/' + name
   copy.textContent = text.copy
-  document.title = name + ' · JobsModules · JobsMacOSOCBaseConfigDemo'
+  document.title = name + ' · JobsOCModules · JobsMacOSOCBaseConfigDemo'
 }
 
 function openModule(scroll) {
