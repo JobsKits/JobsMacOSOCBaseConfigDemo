@@ -19,6 +19,7 @@
     NSTextView *_draft;
     JobsLabActions *_actions;
     NSTextField *_feedback;
+    NSLayoutConstraint *_bridgeBottom;
     NSLayoutConstraint *_actionsAfterPreview;
     NSLayoutConstraint *_actionsAfterEditor;
 }
@@ -80,6 +81,7 @@
     previewHeight.priority = NSLayoutPriorityWindowSizeStayPut - 2;
     NSLayoutConstraint *editorHeight = [_editor.heightAnchor constraintEqualToConstant:76];
     editorHeight.priority = NSLayoutPriorityWindowSizeStayPut - 1;
+    _bridgeBottom = [preview.bottomAnchor constraintEqualToAnchor:self.bottomAnchor constant:-20];
     _actionsAfterEditor = [_actions.topAnchor constraintEqualToAnchor:_editor.bottomAnchor constant:16];
     _actionsAfterPreview = [_actions.topAnchor constraintEqualToAnchor:preview.bottomAnchor constant:22];
 
@@ -139,10 +141,18 @@
     }
     _draftLabel.hidden = !editing;
     _editor.hidden = !editing;
-    if (editing) {
+    _actions.hidden = _model.isBridge;
+    _feedback.hidden = _model.isBridge;
+    if (_model.isBridge) {
+        _actionsAfterEditor.active = NO;
+        _actionsAfterPreview.active = NO;
+        _bridgeBottom.active = YES;
+    } else if (editing) {
+        _bridgeBottom.active = NO;
         _actionsAfterPreview.active = NO;
         _actionsAfterEditor.active = YES;
     } else {
+        _bridgeBottom.active = NO;
         _actionsAfterEditor.active = NO;
         _actionsAfterPreview.active = YES;
     }

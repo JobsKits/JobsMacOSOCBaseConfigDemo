@@ -11,7 +11,7 @@
     JobsLabModel *_model;
     NSTextField *_section;
     NSBox *_highlight;
-    NSButton *_rows[4];
+    NSButton *_rows[5];
     NSLayoutConstraint *_selectionTop;
 }
 
@@ -58,7 +58,7 @@
         _selectionTop
     ]];
 
-    for (NSInteger index = 0; index < 4; index++) {
+    for (NSInteger index = 0; index < 5; index++) {
         NSButton *row = [NSButton buttonWithTitle:@""
                                            target:self
                                            action:@selector(pick:)];
@@ -85,7 +85,7 @@
 - (void)refresh {
     _section.byStringValue(_model.sidebarTitle);
     _selectionTop.constant = 10 + 40 * _model.selected;
-    for (NSInteger index = 0; index < 4; index++) {
+    for (NSInteger index = 0; index < 5; index++) {
         BOOL active = _model.selected == index;
         NSButton *row = _rows[index];
         NSString *title = [_model titleAt:index];
